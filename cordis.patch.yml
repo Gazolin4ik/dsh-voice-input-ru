@@ -1,0 +1,3 @@
+- insert:
+    - id: voice-input-ru
+      name: '@local/dsh-voice-input-ru'

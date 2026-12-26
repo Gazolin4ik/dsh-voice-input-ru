@@ -1,0 +1,33 @@
+{
+  "name": "@local/dsh-voice-input-ru",
+  "version": "1.0.4",
+  "private": true,
+  "description": "Голосовой ввод в композере DSH: запись с микрофона, локальное распознавание русской речи (faster-whisper), вставка текста в черновик.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "dsh-desktop-workbenches",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
